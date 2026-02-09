@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+
+usage() {
+  echo
+  echo "*dotfiles help page*"
+  echo
+  echo "\$dotfiles [OPTIONS] [COMMANDS] [git-args ...]"
+  echo
+  echo "use \"dotfiles\" commmand as git(or lazygit), following is extra helper command."
+  echo
+  echo "OPTIONS:"
+  echo "	-h	                        Print this help page."
+  echo "	-L | --Lazy [lazygit-args ...]  Open lazygit with following arguments."
+  echo
+  echo "COMMANDS:"
+  echo "	init	alias to \"git init --bare ~/.dotfiles\" and set showUntrackedFiles to no"
+  echo "	clone	alias to \"git clone --bare <dotfiles-repo-url> ~/.dotfiles\" then checkout and set showUntrackedFiles to no"
+
+}
+
+main() { # --- main logic ---
+  local cmd="/usr/bin/git"
+  [[ -f "$cmd" ]] || {
+    echo "ERROR: git not found."
+    return 1
+  }
+
+  # argument parser
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -L | --Lazy)
+      shift
+      local frontend="/usr/bin/lazygit"
+      [[ -f "$frontend" ]] && {
+        cmd="$frontend"
+      }
+      break
+      ;;
+    init) # init helper
+      git init --bare $HOME/.dotfiles &&
+        dotfiles config --local status.showUntrackedFiles no
+      exit 0
+      ;;
+    clone) # clone helper
+      shift
+      git clone --bare $1 $HOME/.dotfiles &&
+        echo "sucessfully clone dotfiles form \"$1\"" &&
+        dotfiles checkout &&
+        dotfiles config --local status.showUntrackedFiles no
+      exit 0
+      ;;
+    *)
+      break
+      ;;
+    esac
+  done
+
+  # execution
+  $cmd --git-dir="$HOME/.dotfiles" --work-tree="$HOME" $@
+}
+
+# --- call main ---
+main $@
