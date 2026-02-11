@@ -13,8 +13,10 @@ usage() {
   echo "	-L | --Lazy [lazygit-args ...]  Open lazygit with following arguments."
   echo
   echo "COMMANDS:"
-  echo "	init	alias to \"git init --bare ~/.dotfiles\" and set showUntrackedFiles to no"
-  echo "	clone	alias to \"git clone --bare <dotfiles-repo-url> ~/.dotfiles\" then checkout and set showUntrackedFiles to no"
+  echo "	init	alias to \"git init --bare ~/.dotfiles\" generate whitelist style .gitignore in ~/.gitignore,"
+  echo "                and set showUntrackedFiles to no."
+  echo "	clone	alias to \"git clone --bare <dotfiles-repo-url> ~/.dotfiles\" then checkout and,"
+  echo "                and set showUntrackedFiles to no."
 
 }
 
@@ -42,7 +44,11 @@ main() { # --- main logic ---
       ;;
     init) # init helper
       git init --bare $HOME/.dotfiles &&
-        dotfiles config --local status.showUntrackedFiles no
+        {
+          [ -f "$HOME/.gitignore"] ||
+            echo "*\n\!.gitignore\n\!.config/\n.config/*" >$HOME/.gitignore
+        } &&
+        dotfiles config --local status.showUntrackedFiles yes
       exit 0
       ;;
     clone) # clone helper

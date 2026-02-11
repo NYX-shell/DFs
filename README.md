@@ -17,9 +17,9 @@ git clone https://github.com/NYX-shell/DFs && ./DFs/install.sh
 
 # On-going
 
-[ ] autocreate whilte list system
-[ ] custom git config
-[ ] custom lazygit config
+* custom git config
+* custom lazygit config
+* uninstall script
 
 # Usage
 
@@ -34,11 +34,13 @@ It important to use bare repo to avoid conflict:
 git init --bare $HOME/.dotfiles
 ```
 
-alternatively,
+Alternatively,
 
 ```Bash
 dotfiles init
 ```
+
+this command will auto generate the whitelist format .gitignore in $HOME directory, if you dont have one.
 
 ## dotfiles clone
 
@@ -58,15 +60,29 @@ dotfiles clone <git-repo-url>
 
 ## dotfiles management
 
-For now you need to manaully manage your .gitignore file in $HOME/.gitignore
+Whitelist will automaticlly generated in "~/.gitignore" if you use "dotfiles init" command:
+
+```gitignore
+*
+!.gitignore
+!.config/
+.config/*
+```
+
+Add your dotfiles to whitelist, with following format:
+
+```gitignore
+!.config/nvim
+!.config/nvim/**
+```
 
 ## lazygit support(optional)
 
 If you have lazygit installed, you can run:
 
 ```Bash
-# -L | --Lazy
-dotfiles -L
+# -L | --Lazy 
+dotfiles -L [lazygit-arg]
 ```
 
 following argurment will pass to lazygit.
