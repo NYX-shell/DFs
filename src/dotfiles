@@ -46,7 +46,7 @@ main() { # --- main logic ---
       git init --bare $HOME/.dotfiles &&
         {
           [ -f "$HOME/.gitignore"] ||
-            echo "*\n\!.gitignore\n\!.config/\n.config/*" >$HOME/.gitignore
+            echo "*\n\!.gitignore\n\!.config/\n.config/*" >$HOME/.gitignore # generate .gitignore whitelist template.
         } &&
         dotfiles config --local status.showUntrackedFiles yes
       exit 0
@@ -56,7 +56,10 @@ main() { # --- main logic ---
       git clone --bare $1 $HOME/.dotfiles &&
         echo "sucessfully clone dotfiles form \"$1\"" &&
         dotfiles checkout &&
-        dotfiles config --local status.showUntrackedFiles no
+        dotfiles restore $HOME/.gitignore ||
+        echo "*\n\!.gitignore\n\!.config/\n.config/*" >$HOME/.gitignore # generate .gitignore whitelist template.
+
+      dotfiles config --local status.showUntrackedFiles no
       exit 0
       ;;
     *)
