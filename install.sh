@@ -4,7 +4,7 @@ main() { # --- main logic ---
   local script_path="$(readlink -f "$0")"
   local script_dir="$(dirname "$script_path")"
 
-  local install_cmd="cp"
+  local install_cmd="cp -rf"
 
   local level="system"
   if [ "$level" == "user" ]; then
@@ -15,8 +15,11 @@ main() { # --- main logic ---
     install_cmd="sudo $install_cmd"
   fi
   [[ -d "$install_path" ]] || mkdir -p "$install_path" # <- create if not exist
-  $install_cmd -r $script_dir/src/dotfiles $install_path &&
-    echo "install sucess." ||
+  $install_cmd $script_dir/src/dotfiles $install_path &&
+    {
+      echo "install sucess."
+      echo "$install_path"
+    } ||
     echo "install fails"
   # echo "install level: $level"
   # echo "install path: $install_path"
