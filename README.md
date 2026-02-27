@@ -50,6 +50,7 @@ replicated on new system:
 git clone --bare <git-repo-url> $HOME/.dotfiles
 dotfiles checkout
 dotfiles config --local status.showUntrackedFiles no
+dotfiles restore $HOME/.gitignore
 ```
 
 alternatively,
@@ -72,20 +73,24 @@ Whitelist will automaticlly generated in "~/.gitignore" if you use "dotfiles ini
 Add your dotfiles to whitelist, with following format:
 
 ```gitignore
-!.config/nvim
-!.config/nvim/**
+!.config/nvim       # whitelist neovim config dir
+!.config/nvim/**    # whitelist everything in it
+
+!.zshrc             # whitelist zshrc
 ```
 
-## lazygit support(optional)
+## git-frontend support(optional)
 
-If you have lazygit installed, you can run:
+If you have lazygit/gitui installed, you can run:
 
 ```Bash
-# -L | --Lazy 
+# -L | --Lazy
 dotfiles -L [lazygit-arg]
+# -T | --Tui
+dotfiles -T [gitui-arg]
 ```
 
-following argurment will pass to lazygit.
+following argurment will pass to lazygit/gitui.
 
 ## help page
 

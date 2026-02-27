@@ -22,10 +22,12 @@ usage() {
 
 main() { # --- main logic ---
   local cmd="/usr/bin/git"
+  local frontend
   [[ -f "$cmd" ]] || {
     echo "ERROR: git not found."
     return 1
   }
+  local cmd_args="--git-dir='$HOME/.dotfiles' --work-tree='$HOME'"
 
   # argument parser
   while [[ $# -gt 0 ]]; do
@@ -34,9 +36,20 @@ main() { # --- main logic ---
       usage
       exit 0
       ;;
-    -L | --Lazy)
+    -T | --Tui) # gitui cli support
+      echo "open gitui"
       shift
-      local frontend="/usr/bin/lazygit"
+      frontend="/usr/bin/gitui"
+      [[ -f "$frontend" ]] && {
+        echo "gitui found"
+        cmd="$frontend"
+        cmd_args="-d $HOME/.dotfiles -w $HOME"
+      }
+      break
+      ;;
+    -L | --Lazy) # lazygit cli support
+      shift
+      frontend="/usr/bin/lazygit"
       [[ -f "$frontend" ]] && {
         cmd="$frontend"
       }
@@ -69,7 +82,7 @@ main() { # --- main logic ---
   done
 
   # execution
-  $cmd --git-dir="$HOME/.dotfiles" --work-tree="$HOME" $@
+  $cmd $cmd_args $@
 }
 
 # --- call main ---
