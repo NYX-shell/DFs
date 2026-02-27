@@ -27,7 +27,7 @@ main() { # --- main logic ---
     echo "ERROR: git not found."
     return 1
   }
-  local cmd_args="--git-dir='$HOME/.dotfiles' --work-tree='$HOME'"
+  local cmd_args="--git-dir=$HOME/.dotfiles --work-tree=$HOME"
 
   # argument parser
   while [[ $# -gt 0 ]]; do
@@ -82,7 +82,8 @@ main() { # --- main logic ---
   done
 
   # execution
-  $cmd $cmd_args $@
+  $cmd $cmd_args $@ ||
+    echo "$cmd $cmd_args $@ "
 }
 
 # --- call main ---
