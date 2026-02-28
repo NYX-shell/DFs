@@ -37,11 +37,9 @@ main() { # --- main logic ---
       exit 0
       ;;
     -T | --Tui) # gitui cli support
-      echo "open gitui"
       shift
       frontend="/usr/bin/gitui"
       [[ -f "$frontend" ]] && {
-        echo "gitui found"
         cmd="$frontend"
         cmd_args="-d $HOME/.dotfiles -w $HOME"
       }
@@ -58,7 +56,7 @@ main() { # --- main logic ---
     init) # init helper
       git init --bare $HOME/.dotfiles &&
         {
-          [ -f "$HOME/.gitignore"] ||
+          [ -f "$HOME/.gitignore" ] ||
             echo "*\n\!.gitignore\n\!.config/\n.config/*" >$HOME/.gitignore # generate .gitignore whitelist template.
         } &&
         dotfiles config --local status.showUntrackedFiles yes
@@ -82,9 +80,9 @@ main() { # --- main logic ---
   done
 
   # execution
-  $cmd $cmd_args $@ ||
-    echo "$cmd $cmd_args $@ "
+  $cmd $cmd_args "$@" ||
+    echo '$cmd $cmd_args "$@"'
 }
 
 # --- call main ---
-main $@
+main "$@"
