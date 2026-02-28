@@ -11,6 +11,7 @@ usage() {
   echo "OPTIONS:"
   echo "	-h	                        Print this help page."
   echo "	-L | --Lazy [lazygit-args ...]  Open lazygit with following arguments."
+  echo "	-T | --Tui  [gitui-args ...]    Open gitui with following arguments."
   echo
   echo "COMMANDS:"
   echo "	init	alias to \"git init --bare ~/.dotfiles\" generate whitelist style .gitignore in ~/.gitignore,"
